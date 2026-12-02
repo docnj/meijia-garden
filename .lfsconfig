@@ -1,0 +1,4 @@
+# Git LFS 本地配置（可选）
+# 让 LFS 对象存储默认路径；无需改动也可用
+[lfs]
+	repository = https://github.com/docnj/meijia-garden.git
