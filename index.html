@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<title>美甲花园</title>
+<link rel="icon" href="data:,"/>
+<link rel="stylesheet" href="css/style.css?v=20261201a"/>
+</head>
+<body>
+<div id="rotateHint"><div class="rh-card">把 iPad<br/>横过来玩</div></div>
+
+<div id="stage">
+  <div class="paper"></div>
+
+  <!-- 0 封面 -->
+  <section class="screen" data-screen="cover">
+    <div class="bg" style="background-image:url('assets/ai/s1_cover.png')"></div>
+    <div class="coverTitle">美甲花园</div>
+    <div class="coverSub">给娃娃做美甲 · 收集小饰品</div>
+    <button class="btn yellow coverStart" id="coverStart">开始游戏</button>
+    <button class="btn restartBtn" id="restartBtn">重新玩</button>
+    <div class="coverNote" id="coverNote"></div>
+  </section>
+
+  <!-- 1 命名 -->
+  <section class="screen" data-screen="name">
+    <div class="bg" style="background-image:url('assets/ai/s2_name.png')"></div>
+    <div class="nameWrap">
+      <input id="nameInput" maxlength="6" placeholder="写你的名字" autocomplete="off" spellcheck="false"/>
+      <button id="startBtn" class="btn yellow">开始</button>
+    </div>
+    <div class="avatarPick" id="avatarPick"></div>
+    <div class="pickHint">选一个你喜欢的头像</div>
+  </section>
+
+  <!-- 2 地图 -->
+  <section class="screen" data-screen="map">
+    <div class="bg" style="background-image:url('assets/ai/s3_map2.png')"></div>
+    <svg id="mapSvg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="mapTop">
+      <div class="nameTag"><span class="dot" id="mapAvatar"></span><b id="mapName">小美</b></div>
+      <div class="levelTag">小蘑菇 <b id="mapProgress">0 / 6</b></div>
+      <div class="coinTag"><span id="coinIcon"></span><b id="mapCoins">0</b></div>
+      <div class="grow"></div>
+      <div class="trophyTag" id="mapTrophy" style="display:none"><img src="assets/ui/ico_trophy.png" alt=""/>奖杯</div>
+      <button class="miniBtn" id="mapSound" title="声音">♪</button>
+      <button class="miniBtn imgBtn" id="mapHome" title="回封面"><img src="assets/ui/ico_back.png?v=2" alt="返回"/></button>
+    </div>
+    <div id="mapToast" class="toast"></div>
+    <div class="mapBar">
+      <button class="mapBtn" id="toShopBtn"><span class="mbIcon"></span>娃娃铺</button>
+      <button class="mapBtn" id="toFitBtn"><span class="mbIcon"></span>试衣间</button>
+      <button class="mapBtn" id="toWheelBtn"><span class="mbIcon"></span>幸运转盘</button>
+      <button class="mapBtn" id="toRankBtn"><span class="mbIcon"></span>排行榜</button>
+    </div>
+    <div class="giftTree" id="giftTree">
+      <img class="treeArt" id="treeArt" src="assets/ai/tree_empty.png" alt=""/>
+      <button class="treeGift" id="treeGift" hidden><img src="assets/ui/gift_closed.png" alt="礼物"/></button>
+      <div class="treeTip" id="treeTip" hidden>礼物熟啦 · 点树摘礼物</div>
+    </div>
+  </section>
+
+  <!-- 3 娃娃铺 -->
+  <section class="screen" data-screen="shop">
+    <div class="bg" style="background-image:url('assets/ai/s8_shop.png')"></div>
+    <div id="shelf" class="shelf"></div>
+    <div class="noteCard">
+      <h2 id="shopTitle">今天服务谁？</h2>
+      <p class="hint" id="shopHint">点一个娃娃，给她做美甲</p>
+      <div class="chosen" id="chosenName">还没有选哦</div>
+      <div class="collectRow" id="shopCollect"></div>
+      <button class="btn pink" id="startNailBtn" disabled>开始做美甲</button>
+      <button class="linkBtn" id="shopBack"><img class="linkIco" src="assets/ui/ico_back.png?v=2" alt=""/>回花园</button>
+    </div>
+  </section>
+
+  <!-- 4 美甲 -->
+  <section class="screen" data-screen="nail">
+    <div class="bg" style="background-image:url('assets/ai/s4_nail.png')"></div>
+    <svg id="nailSvg" viewBox="0 0 1280 720"></svg>
+    <div id="stepPips" class="stepPips"></div>
+    <div class="nailTop">
+      <button class="backBtn" id="nailBack"><img src="assets/ui/ico_back.png?v=2" alt="返回"/></button>
+      <div class="timer"><img class="timerIco" src="assets/ui/ico_hourglass.png" alt=""/><span id="timerVal">0</span> 秒<span class="limit" id="timerLimit"></span></div>
+    </div>
+    <div class="nailTitle">第 <b id="nailLevel">1</b> 关 · 给 <b id="nailDoll">客人</b> 做美甲</div>
+    <div class="goalChip" id="goalChip"></div>
+    <div class="nailBar">
+      <div class="group">
+        <div class="glabel"><img src="assets/ui/step_2.png" alt=""/>1 选袖口</div>
+        <div class="swatches" id="cuffRow"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="glabel"><img src="assets/ui/step_3.png" alt=""/>2 选甲油</div>
+        <div class="bottles" id="polishRow"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="glabel"><img src="assets/ui/step_4.png" alt=""/>3 贴贴纸</div>
+        <div class="stickers" id="stickerRow"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="glabel"><img src="assets/ui/step_1.png" alt=""/>4 戴戒指</div>
+        <div class="rings" id="ringRow"></div>
+      </div>
+      <div class="grow"></div>
+      <div class="count" id="paintCount">0 / 5</div>
+      <button class="btn yellow" id="doneBtn" disabled>涂好啦</button>
+    </div>
+  </section>
+
+  <!-- 5 结算 -->
+  <section class="screen" data-screen="result">
+    <div class="bg" style="background-image:url('assets/ai/s5_result2.png')"></div>
+    <div class="resultCard">
+      <h2 id="resultTitle">第 1 关 完成！</h2>
+      <div class="stars" id="resultStars"></div>
+      <div class="rows" id="resultRows"></div>
+    </div>
+    <div class="resultDoll" id="resultDoll"></div>
+    <button class="btn pink resultBtn" id="toGiftBtn">回花园收礼物</button>
+  </section>
+
+  <!-- 6 礼物盒 -->
+  <section class="screen giftScreen" data-screen="gift">
+    <div class="bg giftClosedBg"></div>
+    <div class="bg giftOpenBg" style="background-image:url('assets/ai/s7_gift.png')"></div>
+    <div class="giftTitle" id="giftTitle">第 1 关的礼物盒</div>
+    <div class="giftBoxWrap" id="giftBoxWrap">
+      <img class="giftArt" src="assets/ui/gift_closed.png" alt="礼物盒"/>
+    </div>
+    <div class="giftPrompt">点一下礼物盒</div>
+    <div class="giftPanel" id="giftPanel">
+      <div class="choiceTitle">选一个礼物</div>
+      <div class="choiceCol">
+        <button class="choice" data-gift="earring"><span class="ci"><b class="qty">×1</b></span><span class="ct"><b>耳钉</b><i>给娃娃戴上</i></span></button>
+        <button class="choice" data-gift="necklace"><span class="ci"><b class="qty">×1</b></span><span class="ct"><b>项链</b><i>给娃娃戴上</i></span></button>
+        <button class="choice" data-gift="coins"><span class="ci"><b class="qty">×20</b></span><span class="ct"><b>金币 +20</b><i>存进小金库</i></span></button>
+      </div>
+      <button class="btn pink giftActionBtn" id="giftActionBtn" disabled>给她戴上</button>
+    </div>
+    <button class="btn yellow giftOpenBtn" id="giftOpenBtn">打开礼物盒</button>
+  </section>
+
+  <!-- 7 试衣间 -->
+  <section class="screen" data-screen="fitting">
+    <div class="bg" style="background-image:url('assets/ai/s9_fitting.png')"></div>
+    <div class="fitDoll" id="fitDoll"></div>
+    <div class="fitToast" id="fitToast">哇！耳钉戴好啦</div>
+    <div class="fitBubble">你好漂亮呀！</div>
+    <div class="giftShelf" id="giftShelf"></div>
+    <div class="wardrobe" id="wardrobe"></div>
+    <div class="fitBtns">
+      <button class="btn yellow fitBtn" id="backMapBtn">回花园</button>
+      <button class="btn pink fitBtn" id="fitRankBtn">看排行榜</button>
+    </div>
+  </section>
+
+  <!-- 8 排行榜 -->
+  <section class="screen" data-screen="rank">
+    <div class="bg" style="background-image:url('assets/ai/s6_rank.png')"></div>
+    <button class="backBtn rankBack" id="rankBack"><img src="assets/ui/ico_back.png?v=2" alt="返回"/></button>
+    <div class="rankTitle">第 <b id="rankLevel">1</b> 关 · 用时榜</div>
+    <div id="rankRows"></div>
+    <div class="rankMine" id="rankMine"></div>
+    <div class="rankTabs" id="rankTabs"></div>
+  </section>
+
+  <!-- 9 幸运转盘 -->
+  <section class="screen" data-screen="wheel">
+    <div class="bg" style="background-image:url('assets/ai/s10_wheel.png')"></div>
+    <svg id="wheelSvg" viewBox="0 0 1280 720"></svg>
+    <div class="wheelBar">
+      <span class="wbTitle">幸运转盘</span>
+      <span class="wbCoin"><span id="wheelCoinIcon"></span><b id="wheelCoins">0</b></span>
+    </div>
+    <button class="backBtn wheelBack" id="wheelBack"><img src="assets/ui/ico_back.png?v=2" alt="返回"/></button>
+    <button class="btn pink wheelSpin" id="wheelSpinBtn">转一次 · 10 金币</button>
+    <div class="wheelHint" id="wheelHint">攒金币，抽钻石、小书包</div>
+    <div class="wheelResult" id="wheelResult"></div>
+  </section>
+</div>
+
+<script src="js/data.js?v=20261201a"></script>
+<script src="js/app.js?v=20261201a"></script>
+</body>
+</html>
