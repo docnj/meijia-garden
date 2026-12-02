@@ -1,1 +1,1 @@
-Git-LFS pointer placeholder. The real PNG is managed by Git LFS in the local clone; it is not committed to this repo (AI-generated backgrounds are intentionally excluded). Pull the LFS files with git lfs pull from a full clone, or replace this placeholder with your own image.
+Git-LFS placeholder. The real PNG is managed by Git LFS in the local clone and is intentionally NOT committed to this public repo (AI-generated backgrounds are excluded). Run git lfs pull from a full clone, or replace this placeholder with your own image.
